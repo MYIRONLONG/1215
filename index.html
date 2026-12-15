@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIXELFINE — AI Photo Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PIXELFINE 홈"><span class="brand-mark">P</span><span>PIXELFINE</span></a>
+        <div class="project-name"><span class="dot"></span>새로운 편집 <button id="renameBtn" aria-label="이름 변경">⌄</button></div>
+        <div class="header-actions">
+          <button class="icon-btn" id="undoBtn" title="실행 취소" aria-label="실행 취소">↶</button>
+          <button class="icon-btn" id="redoBtn" title="다시 실행" aria-label="다시 실행">↷</button>
+          <button class="compare-btn" id="compareBtn"><span>◐</span> 원본 비교</button>
+          <button class="export-btn" id="exportBtn">내보내기 <span>↗</span></button>
+        </div>
+      </header>
+
+      <main class="editor-layout">
+        <aside class="sidebar">
+          <button class="tool active" data-panel="adjustPanel"><span class="tool-icon">☼</span><span>조정</span></button>
+          <button class="tool" data-panel="filterPanel"><span class="tool-icon">◒</span><span>필터</span></button>
+          <button class="tool" data-panel="cropPanel"><span class="tool-icon">⌗</span><span>자르기</span></button>
+          <button class="tool" data-panel="aiPanel"><span class="tool-icon sparkle">✦</span><span>AI 리터치</span></button>
+          <div class="sidebar-bottom">
+            <button class="tool" id="resetBtn"><span class="tool-icon">↺</span><span>초기화</span></button>
+          </div>
+        </aside>
+
+        <section class="control-panel">
+          <section class="panel active" id="adjustPanel">
+            <div class="panel-heading"><h1>조정</h1><button class="reset-text" data-reset="adjust">초기화</button></div>
+            <p class="panel-copy">이미지의 빛과 색감을 섬세하게 조절하세요.</p>
+            <div class="control-group">
+              <label for="brightness"><span>밝기</span><output id="brightnessValue">0</output></label>
+              <input id="brightness" class="range" type="range" min="-100" max="100" value="0" />
+            </div>
+            <div class="control-group">
+              <label for="contrast"><span>대비</span><output id="contrastValue">0</output></label>
+              <input id="contrast" class="range" type="range" min="-100" max="100" value="0" />
+            </div>
+            <div class="control-group">
+              <label for="saturation"><span>채도</span><output id="saturationValue">0</output></label>
+              <input id="saturation" class="range" type="range" min="-100" max="100" value="0" />
+            </div>
+            <div class="control-group">
+              <label for="warmth"><span>따뜻함</span><output id="warmthValue">0</output></label>
+              <input id="warmth" class="range" type="range" min="-100" max="100" value="0" />
+            </div>
+            <div class="control-group">
+              <label for="sharpness"><span>선명도</span><output id="sharpnessValue">0</output></label>
+              <input id="sharpness" class="range" type="range" min="0" max="100" value="0" />
+            </div>
+          </section>
+
+          <section class="panel" id="filterPanel">
+            <div class="panel-heading"><h1>필터</h1><button class="reset-text" data-reset="filter">초기화</button></div>
+            <p class="panel-copy">사진의 분위기를 빠르게 바꿔보세요.</p>
+            <div class="filter-grid" id="filterGrid">
+              <button class="filter-card selected" data-filter="original"><span class="filter-thumb original"></span><span>원본</span></button>
+              <button class="filter-card" data-filter="clarity"><span class="filter-thumb clarity"></span><span>클래리티</span></button>
+              <button class="filter-card" data-filter="warm"><span class="filter-thumb warm"></span><span>웜 필름</span></button>
+              <button class="filter-card" data-filter="noir"><span class="filter-thumb noir"></span><span>누아르</span></button>
+              <button class="filter-card" data-filter="mint"><span class="filter-thumb mint"></span><span>민트</span></button>
+              <button class="filter-card" data-filter="vintage"><span class="filter-thumb vintage"></span><span>빈티지</span></button>
+              <button class="filter-card" data-filter="fade"><span class="filter-thumb fade"></span><span>페이드</span></button>
+              <button class="filter-card" data-filter="mono"><span class="filter-thumb mono"></span><span>모노</span></button>
+            </div>
+            <div class="control-group filter-strength">
+              <label for="filterStrength"><span>필터 강도</span><output id="filterStrengthValue">70</output></label>
+              <input id="filterStrength" class="range" type="range" min="0" max="100" value="70" />
+            </div>
+          </section>
+
+          <section class="panel" id="cropPanel">
+            <div class="panel-heading"><h1>자르기 및 회전</h1><button class="reset-text" data-reset="crop">초기화</button></div>
+            <p class="panel-copy">비율을 선택하고 드래그하여 영역을 지정하세요.</p>
+            <span class="sub-label">비율</span>
+            <div class="ratio-grid" id="ratioGrid">
+              <button class="ratio selected" data-ratio="free">자유</button><button class="ratio" data-ratio="1">1 : 1</button>
+              <button class="ratio" data-ratio="1.3333">4 : 3</button><button class="ratio" data-ratio="1.7778">16 : 9</button>
+              <button class="ratio" data-ratio="0.8">4 : 5</button><button class="ratio" data-ratio="0.5625">9 : 16</button>
+            </div>
+            <span class="sub-label rotation-label">회전</span>
+            <div class="rotation-row"><button class="rotate-btn" id="rotateLeft">↶</button><input id="rotation" class="range" type="range" min="-180" max="180" value="0" /><button class="rotate-btn" id="rotateRight">↷</button></div>
+            <div class="crop-actions"><button class="secondary-btn" id="cancelCrop">취소</button><button class="primary-btn" id="applyCrop">자르기 적용</button></div>
+          </section>
+
+          <section class="panel" id="aiPanel">
+            <div class="panel-heading"><h1><span class="ai-title-mark">✦</span> AI 리터치</h1></div>
+            <p class="panel-copy">자연스러운 인물 보정을 위해 AI가 얼굴 영역을 분석합니다.</p>
+            <div class="ai-notice"><span>✦</span><p>인물 사진에서 가장 자연스럽게 작동해요.</p></div>
+            <div class="ai-card">
+              <div class="ai-card-top"><span class="ai-icon">◉</span><div><strong>눈 또렷하게</strong><p>눈매와 눈동자를 선명하게</p></div><label class="switch"><input id="eyeToggle" type="checkbox"><span></span></label></div>
+              <div class="ai-slider"><label>강도 <output id="eyeValue">45</output></label><input id="eye" class="range" type="range" min="0" max="100" value="45" disabled></div>
+            </div>
+            <div class="ai-card">
+              <div class="ai-card-top"><span class="ai-icon">⌒</span><div><strong>턱선 정리</strong><p>부드럽고 균형 잡힌 윤곽</p></div><label class="switch"><input id="jawToggle" type="checkbox"><span></span></label></div>
+              <div class="ai-slider"><label>강도 <output id="jawValue">30</output></label><input id="jaw" class="range" type="range" min="0" max="100" value="30" disabled></div>
+            </div>
+            <div class="ai-card">
+              <div class="ai-card-top"><span class="ai-icon">✧</span><div><strong>피부 &amp; 얼굴 개선</strong><p>피부결과 전체 인상을 정돈</p></div><label class="switch"><input id="faceToggle" type="checkbox"><span></span></label></div>
+              <div class="ai-slider"><label>강도 <output id="faceValue">35</output></label><input id="face" class="range" type="range" min="0" max="100" value="35" disabled></div>
+            </div>
+            <button class="ai-apply" id="aiApply"><span>✦</span> AI 보정 적용</button>
+            <p class="ai-disclaimer">AI 보정은 자연스러운 결과를 목표로 합니다.</p>
+          </section>
+
+          <section class="panel" id="exportPanel">
+            <div class="panel-heading"><h1>내보내기</h1><button class="close-export" id="closeExport">×</button></div>
+            <p class="panel-copy">용량과 품질을 목적에 맞게 조절하세요.</p>
+            <div class="export-preview"><canvas id="exportPreview"></canvas><div><strong id="outputDimensions">–</strong><span id="estimatedSize">예상 용량 계산 중</span></div></div>
+            <div class="control-group"><label for="outputScale"><span>이미지 크기</span><output id="outputScaleValue">100%</output></label><input id="outputScale" class="range" type="range" min="20" max="100" step="5" value="100" /></div>
+            <div class="control-group"><label for="quality"><span>품질</span><output id="qualityValue">90%</output></label><input id="quality" class="range" type="range" min="20" max="100" value="90" /></div>
+            <span class="sub-label">파일 형식</span>
+            <div class="format-row"><button class="format selected" data-format="image/jpeg">JPG <small>작은 용량</small></button><button class="format" data-format="image/png">PNG <small>고화질</small></button></div>
+            <button class="download-btn" id="downloadBtn">다운로드 <span>↓</span></button>
+          </section>
+        </section>
+
+        <section class="workspace" id="workspace">
+          <div class="workspace-header"><span id="imageInfo">이미지를 업로드하여 시작하세요</span><span class="zoom-controls"><button id="zoomOut">−</button><span id="zoomValue">100%</span><button id="zoomIn">+</button></span></div>
+          <div class="canvas-area" id="canvasArea">
+            <div class="dropzone" id="dropzone">
+              <div class="upload-orb">↑</div><h2>사진을 이곳에 놓으세요</h2><p>JPG, PNG, WEBP · 최대 25MB</p><label class="upload-btn">사진 선택<input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
+            </div>
+            <div class="image-stage hidden" id="imageStage"><div class="canvas-wrap"><canvas id="imageCanvas"></canvas><div class="crop-box hidden" id="cropBox"><span class="crop-handle nw"></span><span class="crop-handle ne"></span><span class="crop-handle sw"></span><span class="crop-handle se"></span><span class="crop-rule v1"></span><span class="crop-rule v2"></span><span class="crop-rule h1"></span><span class="crop-rule h2"></span></div></div></div>
+          </div>
+          <div class="workspace-footer"><span><i></i> 원본은 안전하게 보관됩니다</span><span>ESC를 눌러 도구 닫기</span></div>
+        </section>
+      </main>
+    </div>
+    <div class="compare-overlay hidden" id="compareOverlay"><div class="compare-dialog"><div class="compare-head"><div><span class="eyebrow">BEFORE / AFTER</span><h2>편집 결과 비교</h2></div><button id="closeCompare">×</button></div><div class="compare-image" id="compareImage"><canvas id="beforeCanvas"></canvas><canvas id="afterCanvas"></canvas><div class="compare-divider" id="compareDivider"><span>↔</span></div><span class="before-label">원본</span><span class="after-label">편집됨</span></div><p>가운데 슬라이더를 드래그하여 차이를 비교하세요.</p></div></div>
+    <div class="toast hidden" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
