@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="fixes.css" />
+    <link rel="stylesheet" href="feedback.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -17,6 +19,8 @@
         <div class="header-actions">
           <button class="icon-btn" id="undoBtn" title="실행 취소" aria-label="실행 취소">↶</button>
           <button class="icon-btn" id="redoBtn" title="다시 실행" aria-label="다시 실행">↷</button>
+          <button class="new-photo-btn" id="replacePhotoBtn">＋ 새 사진</button>
+          <button class="feedback-btn" id="feedbackBtn"><span>✎</span> 피드백</button>
           <button class="compare-btn" id="compareBtn"><span>◐</span> 원본 비교</button>
           <button class="export-btn" id="exportBtn">내보내기 <span>↗</span></button>
         </div>
@@ -87,6 +91,7 @@
               <button class="ratio" data-ratio="1.3333">4 : 3</button><button class="ratio" data-ratio="1.7778">16 : 9</button>
               <button class="ratio" data-ratio="0.8">4 : 5</button><button class="ratio" data-ratio="0.5625">9 : 16</button>
             </div>
+            <p class="crop-readout" id="cropReadout">비율을 선택하면 결과 크기가 표시됩니다.</p>
             <span class="sub-label rotation-label">회전</span>
             <div class="rotation-row"><button class="rotate-btn" id="rotateLeft">↶</button><input id="rotation" class="range" type="range" min="-180" max="180" value="0" /><button class="rotate-btn" id="rotateRight">↷</button></div>
             <div class="crop-actions"><button class="secondary-btn" id="cancelCrop">취소</button><button class="primary-btn" id="applyCrop">자르기 적용</button></div>
@@ -137,7 +142,20 @@
       </main>
     </div>
     <div class="compare-overlay hidden" id="compareOverlay"><div class="compare-dialog"><div class="compare-head"><div><span class="eyebrow">BEFORE / AFTER</span><h2>편집 결과 비교</h2></div><button id="closeCompare">×</button></div><div class="compare-image" id="compareImage"><canvas id="beforeCanvas"></canvas><canvas id="afterCanvas"></canvas><div class="compare-divider" id="compareDivider"><span>↔</span></div><span class="before-label">원본</span><span class="after-label">편집됨</span></div><p>가운데 슬라이더를 드래그하여 차이를 비교하세요.</p></div></div>
+    <div class="feedback-overlay hidden" id="feedbackOverlay" aria-hidden="true">
+      <section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+        <div class="feedback-head"><div><span class="eyebrow">PIXELFINE COMMUNITY</span><h2 id="feedbackTitle">피드백 게시판</h2><p>좋았던 점과 개선할 점을 들려주세요.</p></div><button class="feedback-close" id="closeFeedback" aria-label="게시판 닫기">×</button></div>
+        <form class="feedback-form" id="feedbackForm">
+          <div class="feedback-form-row"><label>이름<input id="feedbackAuthor" name="author" maxlength="24" placeholder="닉네임" required /></label><label>만족도<select id="feedbackRating" name="rating" aria-label="만족도"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label></div>
+          <label>피드백<textarea id="feedbackMessage" name="message" maxlength="500" placeholder="예: 자르기 기능에서 원하는 비율을 더 추가해 주세요." required></textarea></label>
+          <div class="feedback-submit-row"><span id="feedbackStatus" class="feedback-status" aria-live="polite">최근 의견을 불러오는 중…</span><button id="feedbackSubmit" type="submit">의견 등록 <span>↗</span></button></div>
+        </form>
+        <div class="feedback-list-head"><strong>최근 피드백</strong><span id="feedbackCount">0개</span></div>
+        <div class="feedback-list" id="feedbackList" aria-live="polite"></div>
+      </section>
+    </div>
     <div class="toast hidden" id="toast"></div>
     <script src="app.js"></script>
+    <script type="module" src="firebase-feedback.js"></script>
   </body>
 </html>

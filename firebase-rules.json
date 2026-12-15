@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "feedback": {
+      ".read": true,
+      "$feedbackId": {
+        ".write": "!data.exists() && newData.hasChildren(['author', 'message', 'rating', 'createdAt']) && newData.child('author').isString() && newData.child('author').val().length >= 1 && newData.child('author').val().length <= 24 && newData.child('message').isString() && newData.child('message').val().length >= 3 && newData.child('message').val().length <= 500 && newData.child('rating').isNumber() && newData.child('rating').val() >= 1 && newData.child('rating').val() <= 5 && newData.child('createdAt').isNumber()"
+      }
+    }
+  }
+}
